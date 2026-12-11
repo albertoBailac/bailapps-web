@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#29241F">
+  <meta name="description" content="Notas de Alberto Bailac Moreno sobre asistentes de código, pruebas móviles, Figma y su itinerario de aprendizaje en IA.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Notas de ingeniería — BAILAPPS">
+  <meta property="og:description" content="Notas de Alberto Bailac Moreno sobre asistentes de código, pruebas móviles, Figma y su itinerario de aprendizaje en IA.">
+  <title>Notas de ingeniería — BAILAPPS</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../es/index.html" aria-label="BAILAPPS — Alberto Bailac Moreno">
+        <img class="brand-mark" src="../../assets/monogram-ink.svg" alt="" width="32" height="32">
+        <img class="brand-name" src="../../assets/wordmark-ink.svg" alt="" width="95" height="23">
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="../../es/index.html#profile">Perfil</a>
+        <a href="../../es/index.html#projects">Proyectos</a>
+        <a href="../../es/notas/index.html" aria-current="page">Notas</a>
+      </nav>
+      <div class="language" aria-label="Idioma"><a href="../../notes/index.html" lang="en" hreflang="en" aria-label="English">EN</a> <span lang="es" aria-current="page">ES</span></div>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-hero notebook-hero">
+      <div class="shell">
+        <p class="eyebrow">Alberto Bailac Moreno</p>
+        <h1>Notas de ingeniería</h1>
+        <p class="page-deck">Experimentos de mi itinerario de IA aplicados al desarrollo móvil nativo.</p>
+      </div>
+    </header>
+    <div class="shell reading-layout">
+      <nav class="contents" aria-label="En esta página">
+        <a href="#agents">Contexto para asistentes</a><a href="#tests">Tiempo y pruebas</a><a href="#figma">De Compose a Figma</a><a href="#learning">Qué quiero aprender ahora</a>
+      </nav>
+      <div class="reading-body notebook">
+        <article id="agents">
+          <p class="eyebrow">Flujos con agentes</p>
+          <h2>Contexto de repositorio para asistentes de código</h2>
+          <p>En FocusLab mantengo las reglas del proyecto en <code>AGENTS.md</code>. Ahí están las decisiones de arquitectura, pruebas y revisión. Implementar un cambio y revisarlo tienen skills separadas, de forma que cada tarea empiece con el procedimiento que necesita.</p>
+          <p>Al cambiar el temporizador, me interesa que el asistente sepa quién controla el estado de la sesión, qué reloj usa el cálculo y qué pruebas expresan ya el comportamiento esperado. Así puedo pedirle un cambio pequeño y con una forma clara de comprobarlo.</p>
+          <p>Empecé esta parte del itinerario con formación práctica en Claude Code, entre ella <em>Claude Code: A Highly Agentic Coding Assistant</em>, de DeepLearning.AI. El repositorio público recoge cómo aplico estas ideas con Codex y cómo exploro flujos con Claude Code.</p>
+          <a class="text-link" href="https://github.com/albertoBailac/mobile-ai-engineering-lab/blob/main/docs/ai-assisted-development.md">Leer el flujo de trabajo en el repositorio</a>
+        </article>
+        <article id="tests">
+          <p class="eyebrow">Desarrollo nativo</p>
+          <h2>Lo que un temporizador revela sobre tus pruebas</h2>
+          <p>Con un temporizador observas algo preciso. Por ejemplo, al reanudar una sesión debe quedar el mismo tiempo que había al pausarla. Un reloj controlable permite reproducir ese escenario en una prueba unitaria.</p>
+          <p>FocusLab también tiene pruebas de interfaz y flujos de CI para Android e iOS. Los uso junto con la revisión de código. Una compilación correcta, una prueba de estado determinista y una prueba de interfaz aportan evidencias distintas sobre el cambio.</p>
+          <a class="text-link" href="https://github.com/albertoBailac/mobile-ai-engineering-lab/pull/3">Ver el cambio de CI para ambas plataformas</a>
+        </article>
+        <article id="figma">
+          <p class="eyebrow">Diseño y código</p>
+          <h2>De Jetpack Compose a Figma</h2>
+          <p>El experimento empezó en una pantalla Android y sus tokens visuales. Usé una representación en HTML y CSS como puente para llevar texto, controles y formas a capas editables en Figma mediante Code to Canvas.</p>
+          <p>El resultado fue una vista editable del estado inicial en tema claro. El texto y los controles se conservaron y un borde fino de la tarjeta necesitó revisión. El ejercicio me ayudó a ver qué detalles siguen requiriendo una referencia nativa y revisión humana.</p>
+          <a class="text-link" href="https://github.com/albertoBailac/mobile-ai-engineering-lab/pull/6">Leer la documentación del piloto</a>
+        </article>
+        <section id="learning">
+          <p class="eyebrow">Aprendizaje en curso</p>
+          <h2>Qué quiero aprender ahora</h2>
+          <dl class="platform-details learning-list">
+            <div><dt>Especificaciones, skills y MCP</dt><dd>Redactar criterios de aceptación antes de implementar, pulir flujos reutilizables con agentes y practicar la conexión a una herramienta de solo lectura.</dd></div>
+            <div><dt>Backend e integración de modelos</dt><dd>Practicar Python y FastAPI, explorar IA local en móvil y evaluar Mistral y la generación aumentada por recuperación (RAG) para una app propia futura.</dd></div>
+            <div><dt>Compartir lo aprendido</dt><dd>Publicar ejemplos reproducibles y decisiones técnicas, y convertir en guías los ejercicios que pueda repetir y explicar a otros programadores.</dd></div>
+          </dl>
+        </section>
+        <p class="reading-next"><a class="text-link" href="../../es/focuslab/index.html">Explorar el caso de estudio de FocusLab</a></p>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="footer-signature" href="../../es/index.html">
+        <img src="../../assets/monogram-ink.svg" alt="" width="30" height="30">
+        <span>Alberto Bailac Moreno</span>
+      </a>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/alberto-bailac-moreno-029a1829/">LinkedIn</a>
+        <a href="https://github.com/albertoBailac/mobile-ai-engineering-lab">GitHub de FocusLab</a>
+        <a href="mailto:abailacmoreno@gmail.com">Escríbeme</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

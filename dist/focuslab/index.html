@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#29241F">
+  <meta name="description" content="Alberto Bailac Moreno’s public learning lab for native Android and iOS, testing, accessible design and AI-assisted development.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FocusLab — BAILAPPS">
+  <meta property="og:description" content="Alberto Bailac Moreno’s public learning lab for native Android and iOS, testing, accessible design and AI-assisted development.">
+  <title>FocusLab — BAILAPPS</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/focus-timer.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html" aria-label="BAILAPPS — Alberto Bailac Moreno">
+        <img class="brand-mark" src="../assets/monogram-ink.svg" alt="" width="32" height="32">
+        <img class="brand-name" src="../assets/wordmark-ink.svg" alt="" width="95" height="23">
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../index.html#profile">Profile</a>
+        <a href="../index.html#projects" aria-current="true">Projects</a>
+        <a href="../notes/index.html">Notes</a>
+      </nav>
+      <div class="language" aria-label="Language"><span lang="en" aria-current="page">EN</span> <a href="../es/focuslab/index.html" lang="es" hreflang="es" aria-label="Español">ES</a></div>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-hero">
+      <div class="shell page-hero-grid">
+        <div>
+          <p class="eyebrow">Open learning lab</p>
+          <h1>FocusLab</h1>
+          <p class="page-deck">A native Android and iOS project for putting what I learn about AI-assisted development into practice.</p>
+          <div class="actions"><a class="button button-ink" href="https://github.com/albertoBailac/mobile-ai-engineering-lab">Explore the repository</a><a class="text-link" href="#demo">Try the timer exercise</a></div>
+        </div>
+        <div class="focus-art" aria-hidden="true">
+          <img src="../assets/focus-loop.svg" alt="" width="172" height="172">
+        </div>
+      </div>
+    </header>
+
+    <div class="shell reading-layout">
+      <nav class="contents" aria-label="On this page">
+        <a href="#exercise">The exercise</a><a href="#native">Native implementation</a><a href="#agents">Working with AI assistants</a><a href="#design">Design and validation</a><a href="#demo">Timer demo</a>
+      </nav>
+      <div class="reading-body">
+        <section id="exercise">
+          <h2>A small exercise with real engineering decisions</h2>
+          <p>FocusLab began as a timer for a 25- or 50-minute focus session. That gives me a narrow problem to work with while exploring state, time, app lifecycle, accessibility and automated checks. The repository is my public practice space for mobile development and AI.</p>
+          <p>The prototype handles starting, pausing, resuming and resetting a session. A monotonic clock measures elapsed time even if the device’s wall clock changes. The app recalculates the remaining time on return to the foreground.</p>
+        </section>
+        <section id="native">
+          <h2>One session model, two native interfaces</h2>
+          <dl class="platform-details">
+            <div><dt>Android</dt><dd>Kotlin and Jetpack Compose render immutable state from a <code>StateFlow</code>. The ViewModel handles events while an injected monotonic clock makes timing logic testable.</dd></div>
+            <div><dt>iOS</dt><dd>SwiftUI renders state exposed through Observation, and <code>ContinuousClock</code> measures elapsed time. The ViewModel handles lifecycle events alongside user actions.</dd></div>
+          </dl>
+          <p>Both implementations account for rotation and foreground transitions. If the system reconstructs a session from a saved snapshot, the project’s documented recovery path restores a previously running session as paused.</p>
+          <a class="text-link" href="https://github.com/albertoBailac/mobile-ai-engineering-lab/blob/main/docs/architecture.md">Read the architecture notes</a>
+        </section>
+        <section id="agents">
+          <h2>Working with AI assistants</h2>
+          <p>I use Codex and explore Claude Code workflows on a project whose behaviour I can verify. The repository records architecture and quality rules in <code>AGENTS.md</code> and keeps implementation and review procedures in separate skills.</p>
+          <ol class="practice-steps">
+            <li><strong>Define the change.</strong> Describe user behaviour, relevant states and observable acceptance criteria.</li>
+            <li><strong>Make a small implementation.</strong> Give the assistant context about the platform, existing patterns and the files affected.</li>
+            <li><strong>Check the result.</strong> Review the diff, test state transitions with a controllable clock, and distinguish build, unit and UI checks.</li>
+          </ol>
+          <p>I’m using spec-driven development as the next practice step. The session requirements are a place to try writing a specification before changing the implementation.</p>
+          <div class="actions"><a class="text-link" href="https://github.com/albertoBailac/mobile-ai-engineering-lab/blob/main/docs/ai-assisted-development.md">Read the agent workflow</a><a class="text-link" href="https://github.com/albertoBailac/mobile-ai-engineering-lab/actions">See GitHub Actions</a></div>
+        </section>
+        <section id="design">
+          <h2>Design, accessibility and a Figma pilot</h2>
+          <p>FocusLab’s Calm Precision design system gives Android and iOS shared semantic colours and spacing. Each app uses native controls. At larger accessibility text sizes the time can move below the progress ring so it remains legible.</p>
+          <p>I also tried taking one Android screen from Compose through an HTML/CSS representation into editable Figma layers. The pilot covered the idle state in the light theme. The reverse Figma-to-native flow is a separate exercise I still want to validate.</p>
+          <div class="actions"><a class="text-link" href="https://github.com/albertoBailac/mobile-ai-engineering-lab/blob/main/docs/design/focuslab-design-system.md">View the design system</a><a class="text-link" href="https://github.com/albertoBailac/mobile-ai-engineering-lab/pull/6">See the Figma pilot notes</a></div>
+        </section>
+        <section id="demo" class="demo-section">
+          <div><h2>Try the timer exercise</h2><p>This browser demo illustrates the core interaction. The project’s Android and iOS implementations are in the repository.</p></div>
+        <section class="timer" aria-labelledby="demo-title" data-timer
+                 data-start="Start" data-pause="Pause" data-resume="Resume"
+                 data-ready="Ready to focus" data-running="Session in progress" data-paused="Session paused" data-complete="Session complete"
+                 data-minute="minute" data-second="second" data-minutes="minutes" data-seconds="seconds">
+          <div class="timer-header">
+            <h3 id="demo-title">Focus timer</h3>
+            <span class="demo-label">Web demo</span>
+          </div>
+          <div class="timer-gauge" data-gauge>
+            <div class="timer-readout" role="timer" aria-live="off" aria-label="25 minutes, 0 seconds" data-readout>25:00</div>
+          </div>
+          <p class="timer-status" role="status" aria-atomic="true" data-status>Ready to focus</p>
+          <div class="timer-controls" data-controls hidden>
+            <fieldset class="presets">
+              <legend class="sr-only">Session duration</legend>
+              <label><input type="radio" name="duration" value="25" checked><span>25 min</span></label>
+              <label><input type="radio" name="duration" value="50"><span>50 min</span></label>
+            </fieldset>
+            <div class="timer-actions">
+              <button type="button" class="button button-clay" data-toggle>Start</button>
+              <button type="button" class="button button-quiet" data-reset disabled>Reset</button>
+            </div>
+          </div>
+          <noscript><p class="noscript">Enable JavaScript to try the timer.</p></noscript>
+        </section>
+        </section>
+        <p class="reading-next"><a class="text-link" href="../notes/index.html">Continue to the engineering notes</a></p>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="footer-signature" href="../index.html">
+        <img src="../assets/monogram-ink.svg" alt="" width="30" height="30">
+        <span>Alberto Bailac Moreno</span>
+      </a>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/alberto-bailac-moreno-029a1829/">LinkedIn</a>
+        <a href="https://github.com/albertoBailac/mobile-ai-engineering-lab">FocusLab on GitHub</a>
+        <a href="mailto:abailacmoreno@gmail.com">Email me</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

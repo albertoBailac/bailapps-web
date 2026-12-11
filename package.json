@@ -1,0 +1,12 @@
+{
+  "name": "bailapps-web",
+  "version": "0.2.0",
+  "private": true,
+  "description": "BAILAPPS bilingual portfolio website — original Cloudflare deployment assets",
+  "scripts": {
+    "check": "node scripts/validate.mjs && node --check dist/assets/focus-timer.js",
+    "dev": "npx wrangler@4 dev",
+    "deploy": "npx wrangler@4 deploy"
+  },
+  "engines": { "node": ">=20" }
+}
