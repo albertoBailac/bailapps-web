@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const dist = path.resolve(root, 'dist');
+const dist = path.resolve(root, process.argv[2] ?? 'dist');
 const errors = [];
 const check = (condition, message) => { if (!condition) errors.push(message); };
 

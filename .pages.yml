@@ -1,0 +1,39 @@
+content:
+  - name: projects
+    label: Proyectos
+    type: collection
+    path: content/projects
+    format: json
+    filename: '{year}-{month}-{day}-{primary}.json'
+    subfolders: false
+    operations: { rename: false }
+    view: { primary: title_es }
+    fields:
+      - name: category
+        label: Tipo de proyecto
+        type: select
+        required: true
+        options:
+          values:
+            - { value: own, label: Proyecto propio de BAILAPPS }
+            - { value: client, label: Proyecto de cliente }
+      - { name: title_es, label: Título en español, type: string, required: true }
+      - { name: body_es, label: Descripción en español, type: text, required: true }
+      - { name: title_en, label: Título en inglés, type: string, required: true }
+      - { name: body_en, label: Descripción en inglés, type: text, required: true }
+      - { name: url, label: Enlace (HTTP o HTTPS), type: string }
+  - name: notes
+    label: Notas de ingeniería
+    type: collection
+    path: content/notes
+    format: json
+    filename: '{year}-{month}-{day}-{primary}.json'
+    subfolders: false
+    operations: { rename: false }
+    view: { primary: title_es }
+    fields:
+      - { name: title_es, label: Título en español, type: string, required: true }
+      - { name: body_es, label: Texto en español, type: text, required: true }
+      - { name: title_en, label: Título en inglés, type: string, required: true }
+      - { name: body_en, label: Texto en inglés, type: text, required: true }
+      - { name: url, label: Enlace (HTTP o HTTPS), type: string }
