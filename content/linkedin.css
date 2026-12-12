@@ -1,0 +1,42 @@
+.linkedin-posts {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.linkedin-post {
+  display: grid;
+  gap: 1.15rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--stone);
+  border-radius: .6rem;
+  background: var(--tint);
+  overflow-wrap: anywhere;
+}
+
+.linkedin-post time {
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.linkedin-post h3 {
+  margin: .35rem 0 0;
+  font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+  line-height: 1.18;
+  letter-spacing: -.025em;
+}
+
+.linkedin-post img {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--canvas);
+  border-radius: .35rem;
+}
+
+@media (min-width: 46rem) {
+  .linkedin-post:has(img) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+  }
+}

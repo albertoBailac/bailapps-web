@@ -1,3 +1,11 @@
+media:
+  - name: linkedin
+    label: Imágenes de LinkedIn
+    input: content/media/linkedin
+    output: /assets/linkedin
+    extensions: [jpg, jpeg, png, webp, avif, gif]
+    rename: safe
+
 content:
   - name: projects
     label: Proyectos
@@ -37,3 +45,33 @@ content:
       - { name: title_en, label: Título en inglés, type: string, required: true }
       - { name: body_en, label: Texto en inglés, type: text, required: true }
       - { name: url, label: Enlace (HTTP o HTTPS), type: string }
+  - name: publications
+    label: Publicaciones de LinkedIn
+    type: collection
+    path: content/publications
+    format: json
+    filename: '{year}-{month}-{day}-{primary}.json'
+    subfolders: false
+    operations: { rename: false }
+    view:
+      primary: title_es
+      fields: [title_es, date]
+      sort: [date, title_es]
+      default: { sort: date, order: desc }
+    fields:
+      - name: date
+        label: Fecha de publicación en LinkedIn
+        type: date
+        required: true
+        options: { format: yyyy-MM-dd }
+      - { name: url, label: Enlace a la publicación original, type: string, required: true }
+      - { name: title_es, label: Título en español, type: string, required: true }
+      - { name: body_es, label: Extracto en español, type: text, required: true }
+      - { name: title_en, label: Título en inglés, type: string, required: true }
+      - { name: body_en, label: Extracto en inglés, type: text, required: true }
+      - name: image
+        label: Imagen
+        type: image
+        options: { media: linkedin }
+      - { name: alt_es, label: Descripción de la imagen en español, type: string, description: Rellena este campo si añades una imagen. }
+      - { name: alt_en, label: Descripción de la imagen en inglés, type: string, description: Rellena este campo si añades una imagen. }

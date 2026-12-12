@@ -37,10 +37,11 @@ npm run dev
 
 ## Editar contenidos desde el navegador
 
-[Pages CMS](https://app.pagescms.org/) ofrece formularios para añadir proyectos y notas de ingeniería. En GitHub, autoriza la aplicación para `albertoBailac/bailapps-web` y selecciona la rama que quieras editar. La configuración de los formularios está en `.pages.yml`.
+[Pages CMS](https://app.pagescms.org/) ofrece formularios para añadir proyectos, notas de ingeniería y publicaciones de LinkedIn. En GitHub, autoriza la aplicación para `albertoBailac/bailapps-web` y selecciona la rama que quieras editar. La configuración de los formularios está en `.pages.yml`.
 
 - **Proyectos.** Elige si es un proyecto propio de BAILAPPS o un trabajo para un cliente. Rellena el título y la descripción en español e inglés. El enlace es opcional.
 - **Notas de ingeniería.** Escribe el título y el cuerpo en ambos idiomas. Deja una línea en blanco entre párrafos. Al generar la web, la nota aparece en el cuaderno y en el índice de la portada.
+- **Publicaciones de LinkedIn.** Enlaza la publicación original y añade su fecha, título y extracto en español e inglés. Si adjuntas una imagen, escribe su descripción en ambos idiomas. Las tarjetas aparecen al final del cuaderno, de la más reciente a la más antigua.
 
 Cada guardado crea un commit en la rama seleccionada. Como el repositorio es público, guarda en Pages CMS solo contenido listo para hacerse público. Para revisar una publicación antes de que llegue a la web, trabaja en una rama editorial y abre un pull request hacia `main`.
 
