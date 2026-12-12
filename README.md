@@ -4,7 +4,7 @@ Código de la web BAILAPPS en inglés y español, recuperado del paquete **`BAIL
 
 ## Estado y procedencia
 
-- **Fuente:** ZIP aportado por el propietario; los 17 archivos de `dist/` se conservaron byte a byte, sin rediseñar ni reescribir HTML, CSS, JS, SVG o PDF.
+- **Fuente:** ZIP aportado por el propietario. `docs/source-manifest.sha256` registra los 17 archivos de `dist/` tal como se incorporaron en `5720771`.
 - **Despliegue original verificado:** el 11/12/2026, los 17 archivos del commit `5720771` coincidían por SHA-256 con los recursos servidos en `https://bailapps.abailacmoreno.workers.dev/`.
 - **GitHub:** `https://github.com/albertoBailac/bailapps-web`
 - **Cloudflare:** Worker existente llamado `bailapps`. **No desplegar ni activar builds automáticos antes de comprobar los ajustes del Worker y preparar una opción de rollback.**
@@ -61,7 +61,7 @@ Para activar la publicación automática, conecta `albertoBailac/bailapps-web` e
 
 ## Archivos de proyecto
 
-- `dist/` — sitio **original sin modificaciones**.
+- `dist/` — archivos estáticos del portfolio.
 - `wrangler.jsonc` — configuración de Worker Static Assets.
 - `scripts/site.mjs` y `scripts/validate.mjs` — generación y validación de la vista previa y del sitio que se publicará.
 - `.pages.yml` y `content/` — formularios y fichas bilingües de Pages CMS.
