@@ -168,7 +168,7 @@ a { color: inherit; }
   place-items: center;
   overflow: hidden;
   border-left: 1px solid #d5c9ba;
-  background: radial-gradient(circle at 54% 46%, #ede2d3 0%, #e1d1bf 63%, #dbcbba 100%);
+  background-color: #e1d0bf;
 }
 
 .hero-art img {
