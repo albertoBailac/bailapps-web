@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-11",
+  "url": "https://www.linkedin.com/posts/alberto-bailac-moreno-029a1829_softwareengineering-androiddevelopment-iosdevelopment-share-7526321596899303424-onc6/",
+  "title_es": "Cómo incorporo la IA al desarrollo móvil",
+  "body_es": "Empecé usando la IA para resolver errores y refactorizar código. Al llevarla a proyectos de Android e iOS, vi lo fácil que es obtener una solución que parece correcta cuando la herramienta desconoce el contexto del proyecto. Ahora experimento con Claude Code y Codex para dar instrucciones a los agentes, automatizar comprobaciones y revisar los cambios con criterio técnico.",
+  "title_en": "How I use AI in mobile development",
+  "body_en": "I started using AI to troubleshoot errors and refactor code. Once I brought it into Android and iOS projects, I saw how easily a solution can look right when the tool is missing project context. I’m now experimenting with Claude Code and Codex to give agents clearer instructions, automate checks, and apply my own engineering judgment when reviewing changes.",
+  "image": "/assets/linkedin/ia-en-desarrollo-movil.jpg",
+  "alt_es": "Ilustración de un desarrollador escribiendo código y revisando cambios en un ciclo de validación e iteración.",
+  "alt_en": "Illustration of a developer writing code and reviewing changes in a cycle of validation and iteration."
+}

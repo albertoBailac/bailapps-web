@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-20",
+  "url": "https://www.linkedin.com/posts/alberto-bailac-moreno-029a1829_androiddev-iosdev-github-share-7529584790467969024-7l1P/",
+  "title_es": "FocusLab, un laboratorio para probar mi flujo de trabajo",
+  "body_es": "FocusLab es un temporizador que estoy construyendo con Kotlin y Jetpack Compose para Android, y con Swift y SwiftUI para iOS. Su repositorio público me permite practicar con ramas, pull requests y pruebas automatizadas en GitHub Actions, además de experimentar con Codex para implementar, documentar y revisar cambios.",
+  "title_en": "Using FocusLab to test my development workflow",
+  "body_en": "FocusLab is a timer I’m building with Kotlin and Jetpack Compose for Android, and Swift and SwiftUI for iOS. Its public repository gives me room to practice working with branches, pull requests, and automated tests in GitHub Actions, and to experiment with Codex for implementation, documentation, and review.",
+  "image": "/assets/linkedin/focuslab-github-actions.jpg",
+  "alt_es": "Captura de GitHub Actions con ejecuciones de integración continua de FocusLab para Android e iOS.",
+  "alt_en": "Screenshot of GitHub Actions showing FocusLab’s Android and iOS continuous integration runs."
+}
